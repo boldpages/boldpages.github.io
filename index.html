@@ -1521,6 +1521,19 @@ body {
 
 /* ---------- wider screens ---------- */
 
+@media (max-width: 599px) {
+    /* one book per row: cover left, everything else right, nothing truncated */
+    .bp-grid { grid-template-columns: 1fr; gap: 22px; }
+    .bp-card { display: grid; grid-template-columns: 124px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; align-items: start; }
+    .bp-thumb { grid-column: 1; grid-row: 1 / span 5; }
+    .bp-card-title, .bp-card-line { display: block; overflow: visible; min-height: 0; -webkit-line-clamp: none; }
+    .bp-card-title { margin-top: 0; font-size: 15px; }
+    .bp-card-line { font-size: 12.5px; }
+    .bp-stores { flex-direction: row; flex-wrap: wrap; padding-top: 4px; }
+    .bp-stores .bp-store { flex: 1 1 132px; }
+    .bp-more { align-self: start; }
+}
+
 @media (max-width: 767px) {
     .bp-cta { flex-direction: column; align-items: stretch; }
     .bp-btn { justify-content: center; }
