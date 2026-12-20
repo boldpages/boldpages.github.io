@@ -1,0 +1,21 @@
+name: cleanup-root-images
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove stray images from the repo root
+        run: |
+          git config user.name "boldpages"
+          git config user.email "boldpages.books@gmail.com"
+          shopt -s nullglob
+          files=(thumb-*.jpg cover-*.jpg sample-*.jpg)
+          if [ ${#files[@]} -eq 0 ]; then echo "nothing to do"; exit 0; fi
+          git rm -q "${files[@]}"
+          git commit -m "Remove stray images from the repo root"
+          git push
