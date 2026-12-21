@@ -61,7 +61,9 @@ footer a{color:var(--cocoa-soft);text-decoration:none;border-bottom:1px solid rg
 .optin .ml-form-embedBody{padding:0!important}
 .optin .ml-form-embedContent{display:none!important}
 .optin .ml-form-fieldRow input{border-radius:9px!important;border-color:var(--line)!important;font-size:16px!important}
-.optin .ml-form-embedSubmit button{background:var(--cocoa)!important;border-radius:9px!important;font-weight:600!important}
+.optin #mlb2-50217434 button.primary,
+.optin .ml-form-embedSubmit button.primary{background:#38291d!important;border:1px solid #38291d!important;color:#fff7e9!important;border-radius:9px!important;font-weight:600!important}
+.optin #mlb2-50217434 button.primary:hover{background:#2a1e15!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -101,6 +103,22 @@ footer a{color:var(--cocoa-soft);text-decoration:none;border-bottom:1px solid rg
     n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
     (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
     ml('account', '2880777');
+</script>
+<script>
+(function(){
+  function paint(){
+    var b=document.querySelectorAll('.optin button.primary');
+    for(var i=0;i<b.length;i++){
+      b[i].style.setProperty('background-color','#38291d','important');
+      b[i].style.setProperty('border-color','#38291d','important');
+      b[i].style.setProperty('border-radius','9px','important');
+      b[i].style.setProperty('font-weight','600','important');
+    }
+  }
+  paint(); setTimeout(paint,400); setTimeout(paint,1500);
+  var w=document.querySelector('.optin');
+  if(w && window.MutationObserver){ new MutationObserver(paint).observe(w,{childList:true,subtree:true}); }
+})();
 </script>
 <script>
 (function(){
