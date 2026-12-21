@@ -62,9 +62,9 @@ h1{font-family:"Aime",Georgia,serif;font-weight:400;font-size:clamp(38px,4.9vw,6
 .panel{position:relative;background:var(--sky);border-radius:26px;aspect-ratio:1/1.06}
 .sheet{position:absolute;background:#fff;padding:6px;border-radius:3px;box-shadow:var(--shadow)}
 .sheet img{border-radius:1px}
-.a{width:47%;left:4%;top:7%;transform:rotate(-4deg);z-index:1}
-.b{width:51%;left:33%;top:3%;transform:rotate(2.5deg);z-index:2}
-.cov{position:absolute;width:40%;left:20%;bottom:5%;transform:rotate(-2deg);z-index:3;
+.a{width:48%;left:2%;top:9%;transform:rotate(-3deg);z-index:3}
+.b{width:47%;left:37%;top:2%;transform:rotate(3deg);z-index:2}
+.cov{position:absolute;width:30%;left:5%;bottom:3%;transform:rotate(-2deg);z-index:4;
   border-radius:3px;box-shadow:0 3px 6px rgba(47,35,24,.1),0 22px 40px -14px rgba(47,35,24,.45);
   border:5px solid #fff;background:#fff}
 .artcap{margin:14px 0 0;font-size:13.5px;color:var(--ink-soft);text-align:right}
@@ -121,6 +121,37 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
   .book h3{font-size:15.5px}
   .free .wrap{padding-top:44px;padding-bottom:44px;gap:22px}
 }
+
+/* --- motion: the page colors itself in --- */
+.sheet.a .page{display:block;position:relative}
+.sheet.a img{width:100%;border-radius:1px}
+.sheet.a .color{position:absolute;inset:0;z-index:2;
+  -webkit-mask-image:radial-gradient(circle at 44% 52%,#000 72%,rgba(0,0,0,0) 92%);
+  mask-image:radial-gradient(circle at 44% 52%,#000 72%,rgba(0,0,0,0) 92%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:44% 52%;mask-position:44% 52%;
+  -webkit-mask-size:520% 520%;mask-size:520% 520%}
+.sheet.a .line{position:relative;z-index:1}
+.hero-art.armed .sheet.a .color{-webkit-mask-size:0% 0%;mask-size:0% 0%}
+.hero-art.armed.play .sheet.a .color{animation:coloring 7.5s cubic-bezier(.36,.03,.24,1) forwards}
+@keyframes coloring{
+  from{-webkit-mask-size:0% 0%;mask-size:0% 0%}
+  to{-webkit-mask-size:520% 520%;mask-size:520% 520%}
+}
+/* covers: a small lift, only where there is a real pointer */
+@media (hover:hover) and (pointer:fine){
+  .book img{transition:transform .18s ease,box-shadow .18s ease}
+  .book:hover img{transform:translateY(-4px);box-shadow:0 4px 8px rgba(47,35,24,.08),0 22px 34px -14px rgba(47,35,24,.34)}
+}
+/* section headings: one quiet fade-up */
+html.motion h2{opacity:0;transform:translateY(12px)}
+html.motion h2.in{opacity:1;transform:none;transition:opacity .4s ease,transform .4s ease}
+@media (prefers-reduced-motion:reduce){
+  .hero-art.armed .sheet.a .color{animation:none!important;-webkit-mask-size:520% 520%!important;mask-size:520% 520%!important}
+  html.motion h2{opacity:1!important;transform:none!important;transition:none!important}
+  .book img{transition:none!important}
+  .book:hover img{transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -149,7 +180,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
     </div>
     <div class="hero-art">
       <div class="panel">
-        <div class="sheet a"><img src="img/sample-safari-jungle-zoo-1.jpg" alt="A page from the Safari coloring book"></div>
+        <div class="sheet a"><span class="page"><img class="color" src="img/sample-safari-jungle-zoo-1-color.jpg" alt="" aria-hidden="true"><img class="line" src="img/sample-safari-jungle-zoo-1.jpg" alt="A page from the Safari coloring book"></span></div>
         <div class="sheet b"><img src="img/sample-safari-jungle-zoo-3.jpg" alt="Another page from the Safari coloring book"></div>
         <img class="cov" src="img/cover-safari-jungle-zoo.jpg" alt="Safari, Jungle and Zoo Animals coloring book cover">
       </div>
@@ -233,5 +264,33 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
   </div>
 </footer>
 
+<script>
+(function(){
+  var art=document.querySelector('.hero-art');
+  if(!art) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var root=document.documentElement;
+  art.classList.add('armed');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          setTimeout(function(){art.classList.add('play')},350);
+          io.disconnect();
+        }
+      });
+    },{threshold:.3});
+    io.observe(art);
+    root.classList.add('motion');
+    var hs=[].slice.call(document.querySelectorAll('h2'));
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}
+      });
+    },{threshold:.6});
+    hs.forEach(function(h){io2.observe(h)});
+  } else { art.classList.add('play'); }
+})();
+</script>
 </body>
 </html>
