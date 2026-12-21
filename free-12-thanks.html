@@ -51,6 +51,17 @@ h2{font-family:"Aime",Georgia,serif;font-weight:400;letter-spacing:-.02em;
 .note{margin:18px 0 0;font-size:14px;color:var(--cocoa-soft)}
 footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px;font-size:14px;color:var(--cocoa-soft)}
 footer a{color:var(--cocoa-soft);text-decoration:none;border-bottom:1px solid rgba(56,41,29,.25)}
+.optin{margin:34px 0 0;padding:22px 22px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.optin h2{font-size:23px;margin:0 0 6px}
+.optin-sub{margin:0 0 14px;font-size:15px;color:var(--cocoa-soft)}
+.optin .ml-embedded{min-height:110px}
+.skip{margin:12px 0 0;font-size:14px}
+.skip a{color:var(--cocoa-soft)}
+.optin .ml-form-embedWrapper.embedForm{background:transparent!important;box-shadow:none!important}
+.optin .ml-form-embedBody{padding:0!important}
+.optin .ml-form-embedContent{display:none!important}
+.optin .ml-form-fieldRow input{border-radius:9px!important;border-color:var(--line)!important;font-size:16px!important}
+.optin .ml-form-embedSubmit button{background:var(--cocoa)!important;border-radius:9px!important;font-weight:600!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -66,6 +77,13 @@ footer a{color:var(--cocoa-soft);text-decoration:none;border-bottom:1px solid rg
     <a href="/files/Bold-Pages-12-Free-Coloring-Pages.pdf">boldpages.github.io/files/Bold-Pages-12-Free-Coloring-Pages.pdf</a></p>
   <p class="print">The file prints on US Letter or A4 paper.</p>
 
+
+  <section class="optin" id="more">
+    <h2>Want more pages and new books by email?</h2>
+    <p class="optin-sub">Optional. The pages above are already yours, whether you sign up or not. One email address, nothing else.</p>
+    <div class="ml-embedded" data-form="FSVhzY"></div>
+    <p class="skip"><a href="#" id="skip-optin">No thanks, I have my pages</a></p>
+  </section>
   <hr class="rule">
 
   <div class="books">
@@ -77,5 +95,22 @@ footer a{color:var(--cocoa-soft);text-decoration:none;border-bottom:1px solid rg
 </div></main>
 
 <footer><div class="wrap">Bold Pages &middot; coloring books for kids 3 to 8 &middot; <a href="/">all the books</a></div></footer>
+<script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '2880777');
+</script>
+<script>
+(function(){
+  var s=document.getElementById('skip-optin');
+  if(s) s.addEventListener('click',function(e){
+    e.preventDefault();
+    var b=document.getElementById('more');
+    if(b) b.style.display='none';
+  });
+})();
+</script>
 </body>
 </html>
